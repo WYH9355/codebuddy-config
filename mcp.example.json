@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fastsh": {
+      "args": [
+        "mcp"
+      ],
+      "command": "C:\\Users\\<user>\\AppData\\Local\\fastsh\\fastsh.exe"
+    }
+  }
+}

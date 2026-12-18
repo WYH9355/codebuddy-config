@@ -1,0 +1,10 @@
+_skillhub_meta.json
+*.log
+*.bak
+settings.json
+codebuddy.db*
+logs/
+projects/
+memery/
+tasks/
+file-history/
