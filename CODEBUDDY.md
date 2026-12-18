@@ -1,6 +1,6 @@
-# fastsh 使用规则（Windows / CodeBuddy）
+# fastsh 使用规则（Windows / CodeBuddy & WorkBuddy）
 
-本机仅 Windows PowerShell 5.1（无 `pwsh`）；fastsh 已装 1.5.0（`C:\Users\freec\AppData\Local\fastsh\fastsh.exe`），MCP 亦已配置。
+本机仅 Windows PowerShell 5.1（无 `pwsh`）；fastsh 已装 1.5.0，默认路径 `%LOCALAPPDATA%\fastsh\fastsh.exe`（PowerShell 中为 `"$env:LOCALAPPDATA\fastsh\fastsh.exe"`），MCP 亦已配置。本规则对 CodeBuddy 与 WorkBuddy 通用（用户级配置分别位于 `%USERPROFILE%\.codebuddy` 与 `%USERPROFILE%\.workbuddy`）。
 
 ## 强制
 - 除 Read/Edit/Write 文件内容外，本地命令一律先走 fastsh：查找、rg/grep、ls/fd、读取日志/JSON、git、构建、测试、node/python、curl/fetch。
@@ -10,8 +10,8 @@
 - 原生 PowerShell 工具只用于调用 `fastsh.exe` 本身，以及回退场景（parse error / unsupported flag / 交互式或常驻进程 / PowerShell cmdlet 语法）；回退时必须在回复说明具体 fastsh 报错。
 
 ## 调用
-- 单条：`C:\Users\freec\AppData\Local\fastsh\fastsh.exe run --cwd "<绝对工作目录>" --quiet -- "<命令>"`
-- 批量：`C:\Users\freec\AppData\Local\fastsh\fastsh.exe batch --cwd "<绝对工作目录>" "<命令1>" "<命令2>" ...`（或 `batch --stdin` 读 JSON 数组）
+- 单条：`& "$env:LOCALAPPDATA\fastsh\fastsh.exe" run --cwd "<绝对工作目录>" --quiet -- "<命令>"`
+- 批量：`& "$env:LOCALAPPDATA\fastsh\fastsh.exe" batch --cwd "<绝对工作目录>" "<命令1>" "<命令2>" ...`（或 `batch --stdin` 读 JSON 数组）
 - MCP 只有 `run`/`run_batch`/`session`；背景服务用 `session(action="start", wait_for="READY"|"port:3000")` 再 `read`/`write`/`kill`。
 - 细节以 `fastsh.exe --help`、`run --help`、`batch --help` 实际输出为准，不猜 flag。
 - 1.5.0 无顶层 `fetch`/`websearch` 子命令；规则已装好，无需再跑 `install --with-rules`。

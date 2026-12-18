@@ -3,6 +3,7 @@ _skillhub_meta.json
 *.bak
 settings.json
 codebuddy.db*
+mcp.json
 logs/
 projects/
 memery/
